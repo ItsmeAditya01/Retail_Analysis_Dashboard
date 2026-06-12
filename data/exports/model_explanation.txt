@@ -1,0 +1,31 @@
+
+
+    MODEL PARAMETER EXPLANATION — Level 2 Feature Set      
+
+                                                              
+  Best CV MAE   : £      0.64                              
+  Features used : 13 total                                    
+    DayOfWeek, Month, Lag_1, Lag_7        
+    Is_Weekend, Is_Holiday, Lag_14, Lag_30, Rolling_7, Trend, Was_Zero, Is_Spike, Rolling_Max_7         
+                                                              
+  n_estimators = 300                                         
+    300 trees was optimal. The expanded feature set (8 vs  
+    4 columns) gives each tree more axes to split on, so      
+    the ensemble may need more trees to fully utilise the      
+    new holiday and weekend signals.                          
+                                                              
+  max_depth = None (unlimited)                                  
+    Unlimited depth selected: the Is_Holiday column is a rare
+    binary signal (few 1s among many 0s). Deep trees let the
+    model learn the exact spike value without penalising    
+    adjacent dates. Unlimited is safe here — the lag features
+    act as the regulariser.                                 
+                                                              
+  min_samples_split = 5                                    
+    Nodes split only when 5+ samples exist. With holiday      flags (rare 1s), a low value might create splits on 1-2   
+    holiday days and overfit to their exact sales value.      
+                                                              
+  TimeSeriesSplit (5-fold) prevents future data leakage.      
+  Lag_30 means we discard first 30 rows — this is expected.   
+                                                              
+
